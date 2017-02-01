@@ -41,3 +41,7 @@ function woocommerce_banhammer_validation( $validation_errors, $username, $email
 ```
 
 The reason we do it this way is because you cannot check if the class exists for Ban Hammer before init is running. This is not true of all plugins.
+
+# Contributing
+
+Pull requests are always welcome :)
