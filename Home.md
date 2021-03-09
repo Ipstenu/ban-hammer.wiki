@@ -42,6 +42,24 @@ function woocommerce_banhammer_validation( $validation_errors, $username, $email
 
 The reason we do it this way is because you cannot check if the class exists for Ban Hammer before init is running. This is not true of all plugins.
 
+## Gravity Forms
+
+```
+function gravity_form_user_registration_validation( $form )
+{
+	$form['errors'] = new WP_Error();
+	$BanHammer = new BanHammer();
+	if ( $BanHammer->banhammer_drop( $form['user_name'], $_POST['input_2'], $form['errors'] ) )
+	{
+		$form = gf_user_registration()->add_validation_error( 2, $form, 'Your email has been banned from registration. Please use your business email address and not a free or non-business email address.' );
+	}
+    return $form;
+}
+add_filter( 'gform_user_registration_validation', 'gravity_form_user_registration_validation', 10, 3 );
+```
+
+Credit @amityweb, who said "I had some trouble matching fields and accessing $form['errors']. $_POST['input_2'] may not be the best way to access the forms email field"
+
 # Contributing
 
 Pull requests are always welcome :)
